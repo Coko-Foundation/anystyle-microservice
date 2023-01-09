@@ -1,14 +1,14 @@
 # Anystyle service
 
-(forked from PagedJS service)
+This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapps/pagedjs
 
 ## The service
 
 This standalone service exposes the functionality of converting a text string of references to XML, using Anystyle (https://anystyle.io). The API offered is as follows:
 
-- 'GET /healthcheck'
+- `GET /healthcheck`
 - `POST /api/auth`
-- 'POST /info'
+- `POST /info`
 - `POST /api/referencesToXml`
 
 1. As this service is meant to be from many clients, the first endpoint allows clients to acquire their access tokens in order to be able to use the service\*. A call to the `api/auth` endpoint considered valid if it contains the Authorization header with value `Basic base64encoded(clientId:clientSecret)`.  
