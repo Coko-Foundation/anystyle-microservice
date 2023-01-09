@@ -4,18 +4,17 @@
 
 ## The service
 
-This standalone service exposes the functionality of converting an html file into pdf and also preview of an html file via using the pagedjs previewer. The API offered is as follows:
+This standalone service exposes the functionality of converting a text string of references to XML, using Anystyle (https://anystyle.io). The API offered is as follows:
 
+- 'GET /healthcheck'
 - `POST /api/auth`
-- `POST /api/htmlToPDF`
-- `GET /api/getPreviewerLink`
+- 'POST /info'
+- `POST /api/referencesToXml`
 
 1. As this service is meant to be from many clients, the first endpoint allows clients to acquire their access tokens in order to be able to use the service\*. A call to the `api/auth` endpoint considered valid if it contains the Authorization header with value `Basic base64encoded(clientId:clientSecret)`.  
    The response of a valid call to the `api/auth` will return an `accessToken`\*\* (JWT)
-2. A call to the `api/htmlToPDF` in order to be considered valid should have the `Authorization` property in its headers with value `Bearer <the value of an accessToken provided by this service>`. The property `Content-Type` should be `multipart/form-data` and finally the body should contain the actual html file under a form field called `zip`. Additional body options are `imagesForm` and `onlySourceStylesheet`. The `imagesForm` should be set to `base64` if the included images in the `HTML` content are encoded in `base64` format. The `onlySourceStylesheet` option should be set to `true` if the calling application requires only the provided stylesheet to be included in the conversion to PDF process (without this flag two additional stylesheets are included by default, one of the highlight.js library and one for the katex.js library)
-   The response of this endpoint will be a file stream containing the actual pdf file which was created or a `JSON` if any errors occurred.
-3. A call to the `api/getPreviewerLink` in order to be considered valid should have the `Authorization` property in its headers with value `Bearer <the value of an accessToken provided by this service>`. The property `Content-Type` should be `multipart/form-data` and finally the body should contain a zip file which will have the html which should be previewed, a css file and possible any font files referenced in the css file.
-   The response of this endpoint will be a `JSON` object with one property call `link` which will present the link of the html preview in pagedjs, or a `msg` property if any errors occurred
+2. A call to the `api/referencesToXml` in order to be considered valid should have the `Authorization` property in its headers with value `Bearer <the value of an accessToken provided by this service>`. The property `Content-Type` should be `multipart/form-data` and finally the body should contain a text (.txt) file  under a form field called `txt`. 
+   The response of this endpoint will be a file stream (mime type text/xml) containing the XML file which was created or a `JSON` if any errors occurred.
 
 \*client's registration required beforehand  
 \*\*the life span of an accessToken is 8 hours
