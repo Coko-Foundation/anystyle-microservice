@@ -62,3 +62,5 @@ The above will produce a valid pair of clientId and clientSecret
 --once you have an auth token, POST localhost:3000/info will get info
 
 --to make this work, POST localhost:3000/api/referencesToXml with txt as a text file and access token as bearer token
+
+This is currently on my Docker Hub account: https://hub.docker.com/repository/docker/dbvisel/coko-anystyle/general
