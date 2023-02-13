@@ -1,7 +1,5 @@
 # Anystyle service
 
-This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapps/pagedjs
-
 A version of this is on DockerHub: https://hub.docker.com/r/cokoapps/anystyle
 
 ## The service
@@ -57,6 +55,10 @@ All the above are required
 When the service is up by executing `docker exec -it <name_of_the_pagedjs_server_container> yarn create:client`.  
 The above will produce a valid pair of clientId and clientSecret
 
+
+## History
+
+This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapps/pagedjs
 ## Testing notes
 
  - to check if it's running, `GET` `localhost:3000/healthcheck`
