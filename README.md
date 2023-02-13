@@ -2,14 +2,16 @@
 
 This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapps/pagedjs
 
+A version of this is on DockerHub: https://hub.docker.com/r/cokoapps/anystyle
+
 ## The service
 
 This standalone service exposes the functionality of converting a text string of references to XML, using Anystyle (https://anystyle.io). The API offered is as follows:
 
-- `GET /healthcheck`
-- `POST /api/auth`
-- `POST /info`
-- `POST /api/referencesToXml`
+ - `GET /healthcheck`
+ - `POST /api/auth`
+ - `POST /info`
+ - `POST /api/referencesToXml`
 
 1. As this service is meant to be from many clients, the first endpoint allows clients to acquire their access tokens in order to be able to use the service\*. A call to the `api/auth` endpoint considered valid if it contains the Authorization header with value `Basic base64encoded(clientId:clientSecret)`.  
    The response of a valid call to the `api/auth` will return an `accessToken`\*\* (JWT)
@@ -55,12 +57,10 @@ All the above are required
 When the service is up by executing `docker exec -it <name_of_the_pagedjs_server_container> yarn create:client`.  
 The above will produce a valid pair of clientId and clientSecret
 
-## dan notes
+## Testing notes
 
---to check if it's running, GET localhost:3000/healthcheck
---to get an access token, POST localhost:3000/api/auth with basic auth + username/password from createServiceClient.js
---once you have an auth token, POST localhost:3000/info will get info
+ - to check if it's running, `GET` `localhost:3000/healthcheck`
+ - to get an access token, `POST` `localhost:3000/api/auth` with Basic Auth and `clientID`/`clientSecret` from `createServiceClient.js`
+ - once you have an auth token, `POST` `localhost:3000/info` with the access token as a Bearer Token will get info
+ - and finally, to make this work, `POST` `localhost:3000/api/referencesToXml` with the access token as a Bearer Token, and with `txt` in the body as a plain text file
 
---to make this work, POST localhost:3000/api/referencesToXml with txt as a text file and access token as bearer token
-
-This is currently on my Docker Hub account: https://hub.docker.com/repository/docker/dbvisel/coko-anystyle/general
