@@ -4,7 +4,7 @@ A version of this is on DockerHub: https://hub.docker.com/r/cokoapps/anystyle
 
 ## The service
 
-This standalone service exposes the functionality of converting a text string of references to XML, using Anystyle (https://anystyle.io). The API offered is as follows:
+This standalone service exposes the functionality of converting a text string of references to XML or CSL, using Anystyle (https://anystyle.io). The API offered is as follows:
 
  - `GET /healthcheck`
  - `POST /api/auth`
@@ -14,7 +14,7 @@ This standalone service exposes the functionality of converting a text string of
 1. As this service is meant to be from many clients, the first endpoint allows clients to acquire their access tokens in order to be able to use the service\*. A call to the `api/auth` endpoint considered valid if it contains the Authorization header with value `Basic base64encoded(clientId:clientSecret)`.  
    The response of a valid call to the `api/auth` will return an `accessToken`\*\* (JWT)
 2. A call to the `api/referencesToXml` in order to be considered valid should have the `Authorization` property in its headers with value `Bearer <the value of an accessToken provided by this service>`. The property `Content-Type` should be `multipart/form-data` and finally the body should contain a text (.txt) file  under a form field called `txt`. 
-   The response of this endpoint will be a file stream (mime type text/xml) containing the XML file which was created or a `JSON` if any errors occurred.
+   The response of this endpoint will be a file stream (mime type text/xml or application/JSON) containing the XML or CSL-JSON file which was created or a `JSON` if any errors occurred.
 
 \*client's registration required beforehand  
 \*\*the life span of an accessToken is 8 hours
@@ -64,5 +64,6 @@ This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapp
  - to check if it's running, `GET` `localhost:3000/healthcheck`
  - to get an access token, `POST` `localhost:3000/api/auth` with Basic Auth and `clientID`/`clientSecret` from `createServiceClient.js`
  - once you have an auth token, `POST` `localhost:3000/info` with the access token as a Bearer Token will get info
- - and finally, to make this work, `POST` `localhost:3000/api/referencesToXml` with the access token as a Bearer Token, and with `txt` in the body as a plain text file
+ - To get XML out of this , `POST` `localhost:3000/api/referencesToXml` with the access token as a Bearer Token, and with `txt` in the body as an attached plain text file
+ - To get CSL out of this, `POST` `localhost:3000/api/referencesToCsl` with the access token as a Bearer Token, and with `txt` in the body as an attached plain text file
 

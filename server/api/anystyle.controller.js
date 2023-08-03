@@ -27,7 +27,7 @@ const conversionHandler = async (req, res) => {
 
     fs.ensureDir(out)
 
-    logger.info(`Sending temp/${id} to Anystyle`)
+    logger.info(`Sending temp/${id} to Anystyle XML`)
     let output = ''
 
     await new Promise((resolve, reject) => {
@@ -61,6 +61,68 @@ const conversionHandler = async (req, res) => {
 
     res.writeHead(200, {
       'Content-Type': 'text/xml',
+    })
+    res.write(output)
+    res.end()
+  } catch (e) {
+    return res.status(500).json({ msg: e.message })
+  }
+}
+
+const conversionHandlerCsl = async (req, res) => {
+  const id = crypto.randomBytes(16).toString('hex')
+
+  try {
+    if (req.fileValidationError) {
+      return res.status(400).json({ msg: req.fileValidationError })
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ msg: 'text file is not included' })
+    }
+
+    const { path: filePath } = req.file
+
+    fs.ensureDir('temp')
+
+    const out = `temp/${id}`
+
+    fs.ensureDir(out)
+
+    logger.info(`Sending temp/${id} to Anystyle CSL`)
+    let output = ''
+
+    await new Promise((resolve, reject) => {
+      exec(`anystyle -f csl parse ${filePath}`, (error, stdout, stderr) => {
+        if (error) {
+          return reject(error)
+        }
+
+        logger.info(stdout)
+        output = stdout
+        return resolve(stdout || stderr)
+      })
+    })
+
+    logger.info(`removing ${filePath}`)
+    await fs.remove(filePath)
+
+    if (!output) {
+      return res.status(500).json({ msg: 'Error, Anystyle conversion failed' })
+    }
+
+    res.on('finish', async () => {
+      logger.info(`removing folder temp/${id}`)
+      await fs.remove(`temp/${id}`)
+    })
+
+    req.on('error', async err => {
+      logger.error(err.message)
+      await fs.remove(`temp/${id}`)
+    })
+
+    res.writeHead(200, {
+      'Content-Type': 'application/json',
     })
     res.write(output)
     res.end()
@@ -136,14 +198,20 @@ const getToolsInfo = async (req, res) => {
   }
 }
 
-const stringToXMLBackend = app => {
+const stringToXMLCSLBackend = app => {
   app.post(
     '/api/referencesToXml',
     authenticate,
     uploadHandler,
     conversionHandler,
   )
+  app.post(
+    '/api/referencesToCsl',
+    authenticate,
+    uploadHandler,
+    conversionHandlerCsl,
+  )
   app.use('/info', authenticate, getToolsInfo)
 }
 
-module.exports = stringToXMLBackend
+module.exports = stringToXMLCSLBackend
