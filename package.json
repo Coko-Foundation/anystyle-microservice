@@ -1,6 +1,6 @@
 {
   "name": "@coko/anystyle-service",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Service that converts citations to XML using Anystyle",
   "main": "server/index.js",
   "scripts": {

@@ -59,6 +59,12 @@ The above will produce a valid pair of clientId and clientSecret
 ## History
 
 This was forked from the PagedJS service, https://gitlab.coko.foundation/cokoapps/pagedjs
+
+Version numbers should be the same as what's on DockerHub.
+
+ - version 1.1.0 supports the `/api/referencesToCsl` endpoint
+ - version 1.1.1 is built for both AMD and Arm
+
 ## Testing notes
 
  - to check if it's running, `GET` `localhost:3000/healthcheck`
