@@ -21,7 +21,7 @@
 
 ### BREAKING CHANGES
 
-* Renamed environment variables: PUBLIC_URL to SERVER_URL, PUBSWEET_SECRET to SECRET
+* Renamed environment variables: `PUBLIC_URL` to `SERVER_URL`, `PUBSWEET_SECRET` to `SECRET`
 
 # Changelog
 
