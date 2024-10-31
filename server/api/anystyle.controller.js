@@ -207,12 +207,14 @@ const stringToXMLCSLBackend = app => {
     uploadHandler,
     conversionHandler,
   )
+
   app.post(
     '/api/referencesToCsl',
     authenticate,
     uploadHandler,
     conversionHandlerCsl,
   )
+
   app.use('/info', authenticate, getToolsInfo)
 }
 

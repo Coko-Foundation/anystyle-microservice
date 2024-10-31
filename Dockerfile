@@ -1,10 +1,12 @@
-FROM node:16.16.0-alpine3.16
+FROM node:20-alpine
 
 ENV CONNECTION_TIMEOUT=60000
 
-RUN apk update && apk add --no-cache gcompat ruby ruby-dev ranger vim bash coreutils unzip dumb-init git make gcc g++ \
+RUN apk update && apk add --no-cache gcompat ruby ruby-dev bash coreutils unzip dumb-init git make gcc g++ \
 	harfbuzz \
 	ca-certificates
+
+RUN corepack enable
 
 # this is to install Anystyle
 
@@ -28,6 +30,4 @@ RUN yarn install --immutable
 
 COPY --chown=node:node . .
 
-ENTRYPOINT ["dumb-init", "--"]
-
-CMD ["sh", "./scripts/setupProdServer.sh"]
+CMD ["yarn", "coko-server", "start"]
