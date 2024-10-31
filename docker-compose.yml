@@ -8,15 +8,15 @@ services:
     ports:
       - ${SERVER_PORT:-3000}:${SERVER_PORT:-3000}
     environment:
-      - PUBSWEET_SECRET=${PUBSWEET_SECRET:-dev_secret}
+      - NODE_ENV=development
+      - SECRET=${SECRET:-dev_secret}
       - SERVER_PORT=${SERVER_PORT:-3000}
+      - SERVER_URL=${SERVER_URL}
+      - POSTGRES_HOST=${POSTGRES_HOST:-db}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_DB=${POSTGRES_DB:-anystyle_dev_db}
       - POSTGRES_USER=${POSTGRES_USER:-anystyle_user_dev}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}
-      - POSTGRES_HOST=${POSTGRES_HOST:-db}
-      - POSTGRES_DB=${POSTGRES_DB:-anystyle_dev_db}
-      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-      - PUBLIC_URL=${PUBLIC_URL:-}
-      - NODE_ENV=development
     command: ['yarn', 'coko-server', 'start-dev']
     volumes:
       - ./server:/home/node/anystyle/server

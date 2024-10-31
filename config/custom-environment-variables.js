@@ -1,5 +1,5 @@
 module.exports = {
-  secret: 'PUBSWEET_SECRET',
+  secret: 'SECRET',
   db: {
     user: 'POSTGRES_USER',
     password: 'POSTGRES_PASSWORD',
@@ -8,5 +8,5 @@ module.exports = {
     port: 'POSTGRES_PORT',
   },
   port: 'SERVER_PORT',
-  publicURL: 'PUBLIC_URL',
+  serverUrl: 'SERVER_URL',
 }
