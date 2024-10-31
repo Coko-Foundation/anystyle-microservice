@@ -12,5 +12,13 @@ tmp/
 temp/
 uploads/*
 .env.*
-server/static/*
-!config/static/.gitkeep
+.nvmrc
+
+# Yarn files
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
