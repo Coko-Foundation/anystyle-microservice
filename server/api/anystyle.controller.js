@@ -7,6 +7,7 @@ const { exec } = require('child_process')
 
 const { uploadHandler } = require('./helpers')
 
+/* eslint-disable-next-line consistent-return */
 const conversionHandler = async (req, res) => {
   const id = crypto.randomBytes(16).toString('hex')
 
@@ -69,6 +70,7 @@ const conversionHandler = async (req, res) => {
   }
 }
 
+/* eslint-disable-next-line consistent-return */
 const conversionHandlerCsl = async (req, res) => {
   const id = crypto.randomBytes(16).toString('hex')
 

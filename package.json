@@ -4,21 +4,17 @@
   "description": "Service that converts citations to XML using Anystyle",
   "main": "server/index.js",
   "scripts": {
-    "cz": "git-cz",
-    "migrate": "pubsweet migrate",
-    "server": "pubsweet start:server",
+    "cz": "./node_modules/.bin/lint-staged && ./node_modules/.bin/git-cz",
     "release": "standard-version",
-    "create:client": "createServiceClient",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "create:client": "createServiceClient"
   },
   "repository": {
     "type": "git",
     "url": "https://gitlab.coko.foundation/dbvisel/anystyle-service"
   },
   "keywords": [
-    "pubsweet",
-    "pubsweet-server",
-    "coko"
+    "coko",
+    "anystyle"
   ],
   "author": "Alexandros Georgantas",
   "license": "MIT",
@@ -37,18 +33,14 @@
     "winston": "2"
   },
   "devDependencies": {
-    "@coko/lint": "^1.4.0",
+    "@coko/lint": "^2.1.0",
+    "jest": "^29.7.0",
     "nodemon": "^2.0.19",
     "standard-version": "^7.1.0"
   },
   "config": {
     "commitizen": {
       "path": "cz-customizable"
-    }
-  },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
     }
   },
   "packageManager": "yarn@4.5.1"

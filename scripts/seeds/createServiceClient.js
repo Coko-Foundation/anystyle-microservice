@@ -5,6 +5,7 @@ const { models } = require('@coko/service-auth/src/models')
 
 const { ServiceClient } = models
 
+/* eslint-disable-next-line consistent-return */
 const main = async () => {
   try {
     const exists = await ServiceClient.query().findById(
