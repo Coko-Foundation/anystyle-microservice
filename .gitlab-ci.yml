@@ -3,12 +3,12 @@ variables:
   TAG: $CI_REGISTRY/$IMAGE_NAME:$CI_COMMIT_REF_NAME.$CI_COMMIT_SHA
 
 stages:
-  - build development
+  - Build development
   - Lint & Test
-  - release
+  - Release
 
 build:
-  stage: build development
+  stage: Build development
   image: docker:27
   services:
     - docker:27-dind
@@ -18,8 +18,15 @@ build:
     - docker build -f Dockerfile-development --tag $TAG .
     - docker push $TAG
 
+lint:
+  stage: Lint & Test
+  image: $TAG
+  script:
+    - cd /home/node/anystyle
+    - yarn coko-lint run --skip-stylelint
+
 .release:
-  stage: release
+  stage: Release
   image: cokoapps/release-docker:20
   services:
     - docker:dind
