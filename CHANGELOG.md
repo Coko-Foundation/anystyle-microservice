@@ -1,3 +1,15 @@
+# [2.0.0](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v1.0.0...v2.0.0) (2024-10-31)
+
+
+### chore
+
+* correct incorrect published version ([3993613](https://gitlab.coko.foundation/cokoapps/anystyle/commit/3993613e269d4e1949774c13246d5746f9c08226))
+
+
+### BREAKING CHANGES
+
+* Correct version 1.0.0 to version 2.0.0
+
 # 1.0.0 (2024-10-31)
 
 
