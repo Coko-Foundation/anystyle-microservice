@@ -20,14 +20,14 @@ RUN chown -R node:node /home/node/anystyle
 
 USER node
 
+COPY --chown=node:node .yarnrc.yml .
 COPY --chown=node:node package.json ./package.json
 COPY --chown=node:node yarn.lock ./yarn.lock
 
-RUN yarn
+RUN yarn install --immutable
 
 COPY --chown=node:node . .
 
 ENTRYPOINT ["dumb-init", "--"]
 
 CMD ["sh", "./scripts/setupProdServer.sh"]
-

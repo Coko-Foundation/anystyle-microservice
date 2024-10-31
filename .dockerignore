@@ -11,3 +11,6 @@ logs
 server/static/*
 !server/static/index.html
 *.log
+!.yarnrc.yml
+.yarn/cache
+.yarn/install-state.gz
