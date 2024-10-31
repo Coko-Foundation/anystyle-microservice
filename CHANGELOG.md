@@ -1,3 +1,10 @@
+## [2.0.1](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.0...v2.0.1) (2024-10-31)
+
+
+### Bug Fixes
+
+* make sure client id and client secret exist in env config ([178912d](https://gitlab.coko.foundation/cokoapps/anystyle/commit/178912d4e209c52413160823d3d2fed08a16137f))
+
 # [2.0.0](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v1.0.0...v2.0.0) (2024-10-31)
 
 
