@@ -9,4 +9,7 @@ module.exports = {
   },
   port: 'SERVER_PORT',
   serverUrl: 'SERVER_URL',
+
+  clientID: 'CLIENT_ID',
+  clientSecret: 'CLIENT_SECRET',
 }
