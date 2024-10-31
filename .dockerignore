@@ -1,7 +1,6 @@
 database
 node_moduless
 temp
-.*
 config/*.env
 *.config.*
 docker-compose.yml
@@ -9,6 +8,5 @@ docker-compose.*.yml
 Dockerfile
 logs
 *.log
-!.yarnrc.yml
 .yarn/cache
 .yarn/install-state.gz
