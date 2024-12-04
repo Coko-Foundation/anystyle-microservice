@@ -1,3 +1,10 @@
+## [2.0.2](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.1...v2.0.2) (2024-12-04)
+
+
+### Bug Fixes
+
+* fix hanging create client script and switch to debian ([c070826](https://gitlab.coko.foundation/cokoapps/anystyle/commit/c07082694502bc09fa5af5d6fad984ad25b2231f))
+
 ## [2.0.1](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.0...v2.0.1) (2024-10-31)
 
 
