@@ -1,15 +1,15 @@
-FROM node:20-alpine
-
-ENV CONNECTION_TIMEOUT=60000
-
-RUN apk update && apk add --no-cache gcompat ruby ruby-dev bash coreutils unzip dumb-init git make gcc g++ \
-	harfbuzz \
-	ca-certificates
+FROM node:20-bookworm-slim
 
 RUN corepack enable
 
-# this is to install Anystyle
+ENV CONNECTION_TIMEOUT=60000
 
+RUN apt update && apt install -y \
+	build-essential \
+	ruby \
+	ruby-dev
+
+# install Anystyle
 RUN gem install thin
 RUN gem install anystyle
 RUN gem install anystyle-cli

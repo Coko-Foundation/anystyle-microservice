@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@coko/server": "4.0.2",
-    "@coko/service-auth": "^2.0.1",
+    "@coko/service-auth": "^2.0.2",
     "fs-extra": "^11.2.0",
     "multer": "^1.4.2"
   },
