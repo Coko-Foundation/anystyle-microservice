@@ -1,3 +1,5 @@
+## [2.0.3](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.2...v2.0.3) (2024-12-05)
+
 ## [2.0.2](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.1...v2.0.2) (2024-12-04)
 
 
