@@ -1,3 +1,10 @@
+## [2.0.4](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.3...v2.0.4) (2025-02-04)
+
+
+### Bug Fixes
+
+* fix postgres ssl connections ([776f1df](https://gitlab.coko.foundation/cokoapps/anystyle/commit/776f1df5d71f6abb14d27495fcafe8aa889919a2))
+
 ## [2.0.3](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.2...v2.0.3) (2024-12-05)
 
 ## [2.0.2](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.1...v2.0.2) (2024-12-04)
