@@ -1,3 +1,10 @@
+## [2.0.5](https://github.com/Coko-Foundation/anystyle-microservice/compare/v2.0.4...v2.0.5) (2026-03-17)
+
+
+### Bug Fixes
+
+* add github ci pipeline ([fbe530a](https://github.com/Coko-Foundation/anystyle-microservice/commit/fbe530addde7ee310c158bf5fa6bdd0b215273d3))
+
 ## [2.0.4](https://gitlab.coko.foundation/cokoapps/anystyle/compare/v2.0.3...v2.0.4) (2025-02-04)
 
 
